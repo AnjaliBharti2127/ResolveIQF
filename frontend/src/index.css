@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light is the default; .dark on <html> switches every token. */
+:root {
+  --canvas: #f5f7fa;
+  --surface: #ffffff;
+  --raised: #eef2f7;
+  --line: #dce2ec;
+  --line-strong: #c5cedd;
+  --ink: #121b2e;
+  --muted: #5a6680;
+  --faint: #8792a8;
+  --teal: #0e8478;
+  --teal-ink: #ffffff;
+  --teal-soft: #e3f3f1;
+  --rose: #b8445f;
+  --rose-soft: #fbe9ed;
+  --amber: #a8751a;
+  --amber-soft: #fbf1dc;
+  --blue: #3f6cc9;
+  --blue-soft: #e7eefb;
+  --violet: #7558c2;
+  --violet-soft: #efeafb;
+  --focus: #0e8478;
+  /* chart series: validated with the dataviz palette checker against #ffffff */
+  --series-1: #257de0;
+  --series-2: #00b894;
+  --grid: #e7ebf1;
+}
+
+.dark {
+  --canvas: #0d1526;
+  --surface: #131d33;
+  --raised: #1a2640;
+  --line: #25324f;
+  --line-strong: #34436a;
+  --ink: #e4e9f2;
+  --muted: #8b97ae;
+  --faint: #66728c;
+  --teal: #3cb4a6;
+  --teal-ink: #08201d;
+  --teal-soft: #15343a;
+  --rose: #e27d93;
+  --rose-soft: #3a1f2c;
+  --amber: #e0b054;
+  --amber-soft: #352b1a;
+  --blue: #7fa2ea;
+  --blue-soft: #1c2a4a;
+  --violet: #a993e6;
+  --violet-soft: #2a2347;
+  --focus: #3cb4a6;
+  /* validated against #131d33 */
+  --series-1: #338ced;
+  --series-2: #00a888;
+  --grid: #222e48;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-teal-soft: var(--teal-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-grid: var(--grid);
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--teal-soft);
+}
+
+/* Agent and requester messages are prose: comfortable measure, slightly looser leading. */
+.prose-msg {
+  max-width: 68ch;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
