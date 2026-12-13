@@ -1,0 +1,10 @@
+{
+  "rule_id": "BR-CALL-001",
+  "policy_reference": "Compliance Policy CP-2026-03",
+  "window_start": "09:00",
+  "window_end": "19:00",
+  "blocked_weekdays": ["SUN"],
+  "timezone_source": "customer",
+  "last_changed": "2026-03-01",
+  "changed_by": "compliance-team"
+}

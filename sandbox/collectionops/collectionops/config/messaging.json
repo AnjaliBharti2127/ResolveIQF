@@ -1,0 +1,9 @@
+{
+  "provider": "example-whatsapp-provider",
+  "daily_quota": 400,
+  "templates": {
+    "payment_reminder_v2": {"status": "APPROVED"},
+    "payment_reminder_v3": {"status": "REJECTED", "rejected_on": "2026-12-09", "reason": "Provider flagged promotional wording"}
+  },
+  "active_template": "payment_reminder_v3"
+}
