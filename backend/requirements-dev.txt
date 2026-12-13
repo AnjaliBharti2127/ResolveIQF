@@ -1,0 +1,5 @@
+# Tests, the eval harness, and SANDBOX_MODE=local (which runs CollectionOps' pytest suite on this machine).
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.7
