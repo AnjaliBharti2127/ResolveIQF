@@ -1,0 +1,76 @@
+// Generated from backend/app/rbac.py so tests use the real role permissions.
+import type { Role } from "@/lib/types";
+
+export const PERMS: Record<Role, string[]> = {
+  "requester": [
+    "approvals:read",
+    "issues:create",
+    "knowledge:read",
+    "org:read",
+    "prds:feedback",
+    "prds:read"
+  ],
+  "engineer": [
+    "approvals:decide:create_pull_request",
+    "approvals:read",
+    "audit:read",
+    "classification:override",
+    "issues:create",
+    "issues:manage",
+    "issues:read_all",
+    "knowledge:manage",
+    "knowledge:read",
+    "metrics:read",
+    "org:read",
+    "prds:feedback",
+    "prds:read",
+    "sandbox:read",
+    "sandbox:run",
+    "tickets:read",
+    "tickets:update"
+  ],
+  "product_manager": [
+    "approvals:decide:prd_signoff",
+    "approvals:read",
+    "audit:read",
+    "classification:override",
+    "conflicts:resolve",
+    "issues:create",
+    "issues:manage",
+    "issues:read_all",
+    "knowledge:manage",
+    "knowledge:read",
+    "metrics:read",
+    "org:read",
+    "prds:feedback",
+    "prds:manage",
+    "prds:read",
+    "sandbox:read",
+    "tickets:read",
+    "tickets:update"
+  ],
+  "admin": [
+    "approvals:decide:create_pull_request",
+    "approvals:decide:policy_exception",
+    "approvals:decide:prd_signoff",
+    "approvals:read",
+    "audit:read",
+    "classification:override",
+    "conflicts:resolve",
+    "issues:create",
+    "issues:manage",
+    "issues:read_all",
+    "knowledge:manage",
+    "knowledge:read",
+    "metrics:read",
+    "org:manage",
+    "org:read",
+    "prds:feedback",
+    "prds:manage",
+    "prds:read",
+    "sandbox:read",
+    "sandbox:run",
+    "tickets:read",
+    "tickets:update"
+  ]
+};

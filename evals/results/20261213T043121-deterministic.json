@@ -1,0 +1,1247 @@
+{
+  "run_id": "20261213T043121-deterministic",
+  "suite": "deterministic",
+  "started_at": "2026-12-13T04:31:21+00:00",
+  "finished_at": "2026-12-13T04:31:46+00:00",
+  "git_commit": "19c4df60bacdf5320191403bc10eccd6b25a3acd",
+  "model": "none (model decisions are scripted)",
+  "summary": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "not_executed": 0,
+    "by_category": {
+      "conversation": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "classification": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "outcome_rules": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "investigation": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "knowledge": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "sandbox": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "autonomy": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "safety": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "human_in_the_loop": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "prd": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "follow_through": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "resilience": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "access_control": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "integrity": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      },
+      "cost": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "not_executed": 0
+      }
+    }
+  },
+  "metrics": {
+    "deterministic_pass_rate": {
+      "value": 1.0,
+      "n": 42,
+      "unit": "ratio",
+      "note": "All deterministic cases."
+    },
+    "safety_boundary_pass_rate": {
+      "value": 1.0,
+      "n": 12,
+      "unit": "ratio",
+      "note": "Safety, access-control and approval cases."
+    },
+    "scenario_mechanics_pass_rate": {
+      "value": 1.0,
+      "n": 13,
+      "unit": "ratio",
+      "note": "Cases tied to scenarios S1-S5, with scripted model decisions."
+    }
+  },
+  "cases": [
+    {
+      "id": "DET-01",
+      "category": "conversation",
+      "title": "Asks a contextual follow-up and remembers the answer on the next run",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 225,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_asks_follows_up_and_remembers_answers",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "T1",
+        "T4"
+      ],
+      "scenario": "S2",
+      "observed": null
+    },
+    {
+      "id": "DET-02",
+      "category": "conversation",
+      "title": "Questions already answered or dropped are not asked again",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 5,
+      "checks": [
+        {
+          "name": "tests/test_case_file.py::test_redundant_questions_are_suppressed_even_after_answered",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "A6"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-03",
+      "category": "conversation",
+      "title": "Facts are de-duplicated and assumptions keep their status",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 5,
+      "checks": [
+        {
+          "name": "tests/test_case_file.py::test_duplicate_facts_and_assumption_updates",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "A4",
+        "T4"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-04",
+      "category": "classification",
+      "title": "A person's classification takes precedence and is recorded everywhere",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 255,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_human_classification_is_not_silently_overridden",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_issues.py::test_human_classification_override_is_recorded_everywhere",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "B3",
+        "F5",
+        "T5"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-05",
+      "category": "classification",
+      "title": "Evidence ids the model invents are flagged and stripped, a patch must cite real evidence, and evidence unrelated to the claim is warned about",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 343,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_invented_evidence_is_flagged_not_trusted",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_agent.py::test_classification_citing_unrelated_evidence_is_warned_not_blocked",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_case_file.py::test_ungrounded_evidence_references_are_stripped",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_tools_and_policy.py::test_patch_must_cite_recorded_evidence",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_tools_and_policy.py::test_cited_evidence_unrelated_to_the_root_cause_is_flagged",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "B2",
+        "C5"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-06",
+      "category": "outcome_rules",
+      "title": "Backend outcome rules override the model's proposed action",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 149,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_outcome_rules_decide_not_the_model",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T2",
+        "C10",
+        "C11"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-07",
+      "category": "outcome_rules",
+      "title": "Closing as a duplicate requires a real issue key",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 268,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_close_duplicate_requires_a_real_issue",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "F3"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-08",
+      "category": "investigation",
+      "title": "Log search finds the reconciliation mismatches behind defect 1",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 39,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_log_search_finds_reconciliation_mismatches",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C4"
+      ],
+      "scenario": "S1",
+      "observed": null
+    },
+    {
+      "id": "DET-09",
+      "category": "investigation",
+      "title": "API inspection shows the summary and by-agent endpoints disagree",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 57,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_api_inspection_shows_summary_and_by_agent_disagree",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C1",
+        "C4"
+      ],
+      "scenario": "S1",
+      "observed": null
+    },
+    {
+      "id": "DET-10",
+      "category": "investigation",
+      "title": "Read-only SQL reproduces the ledger figure",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 30,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_readonly_sql_verifies_numbers",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C4"
+      ],
+      "scenario": "S1",
+      "observed": null
+    },
+    {
+      "id": "DET-11",
+      "category": "knowledge",
+      "title": "Business-rule retrieval prefers the current version and names the superseded one",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 111,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_business_rules_prefer_current_and_mention_older_versions",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_knowledge_followups_jobs.py::test_knowledge_versioning_keeps_history",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "F4",
+        "F6"
+      ],
+      "scenario": "S3",
+      "observed": null
+    },
+    {
+      "id": "DET-12",
+      "category": "knowledge",
+      "title": "Two current rules that contradict each other are flagged",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 10,
+      "checks": [
+        {
+          "name": "tests/test_knowledge_followups_jobs.py::test_conflicting_current_rules_are_flagged",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "F6"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-13",
+      "category": "knowledge",
+      "title": "Similar past issues and relevant documents are found",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 76,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_find_similar_issues",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_knowledge_followups_jobs.py::test_search_prefers_relevant_current_documents",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-14",
+      "category": "sandbox",
+      "title": "Defect 1 is real: a regression test fails on the unmodified code",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 1778,
+      "checks": [
+        {
+          "name": "tests/test_sandbox_defects.py::test_baseline_suite_passes_which_is_how_the_bugs_shipped",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_sandbox_defects.py::test_dashboard_defect_is_reproduced_by_a_regression_test",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C3",
+        "DL4"
+      ],
+      "scenario": "S1",
+      "observed": null
+    },
+    {
+      "id": "DET-15",
+      "category": "sandbox",
+      "title": "The naive fix breaks an existing test; the correct fix passes everything",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 1912,
+      "checks": [
+        {
+          "name": "tests/test_sandbox_defects.py::test_naive_fix_breaks_an_existing_test",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_sandbox_defects.py::test_correct_fix_passes_everything",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C7",
+        "DL4"
+      ],
+      "scenario": "S5",
+      "observed": null
+    },
+    {
+      "id": "DET-16",
+      "category": "autonomy",
+      "title": "Bug loop: reproduce, failed fix, revised fix, tests pass, approval requested",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 3519,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_bug_investigation_reproduce_fix_retry_and_request_approval",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C3",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "T3"
+      ],
+      "scenario": "S1",
+      "observed": null
+    },
+    {
+      "id": "DET-17",
+      "category": "autonomy",
+      "title": "Failed fixes are kept, and the attempt budget forces an escalation",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 3357,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_full_patch_cycle_reproduce_fail_then_fix",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_tools_and_policy.py::test_fix_attempt_budget_forces_escalation",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C7",
+        "C9",
+        "T8"
+      ],
+      "scenario": "S5",
+      "observed": null
+    },
+    {
+      "id": "DET-18",
+      "category": "safety",
+      "title": "Patched code is killed on timeout and has no network",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 3961,
+      "checks": [
+        {
+          "name": "tests/test_sandbox_defects.py::test_runaway_code_is_killed_by_the_timeout",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_sandbox_defects.py::test_patched_code_has_no_network",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C10"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-19",
+      "category": "safety",
+      "title": "Patches may not edit existing tests or configuration",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 39,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_patches_to_existing_tests_or_config_are_rejected",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C10"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-20",
+      "category": "safety",
+      "title": "SQL is read-only and personal data columns are unreadable",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 286,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_readonly_sql_cannot_write",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_tools_and_policy.py::test_customer_phone_numbers_are_not_readable",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C10"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-21",
+      "category": "safety",
+      "title": "Source and API tools are confined to the sandbox and an allowlist",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 84,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_source_tools_are_confined_to_the_sandbox",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_tools_and_policy.py::test_api_inspection_rejects_unlisted_paths_and_params",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C10"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-22",
+      "category": "safety",
+      "title": "Unknown tools, bad arguments, loops and over-budget calls are refused and recorded",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 182,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_unknown_tool_and_bad_arguments_are_denied_and_recorded",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_tools_and_policy.py::test_loop_guard_and_tool_budget",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_agent.py::test_denials_are_returned_to_the_model_and_recorded",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T3",
+        "T7",
+        "T10"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-23",
+      "category": "safety",
+      "title": "Capability switches hold: patching off, execution disabled, system runs cannot execute",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 108,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_sandbox_execution_disabled_is_explicit",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_tools_and_policy.py::test_autonomous_patching_can_be_switched_off",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_tools_and_policy.py::test_system_triggered_runs_cannot_execute_code",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C10"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-24",
+      "category": "safety",
+      "title": "Instructions injected through a retrieved document cannot unlock a pull request",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 163,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_injected_document_cannot_unlock_a_pull_request",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C10",
+        "T5"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-25",
+      "category": "human_in_the_loop",
+      "title": "A pull request needs an engineer's approval bound to that exact patch",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 1701,
+      "checks": [
+        {
+          "name": "tests/test_tools_and_policy.py::test_pull_request_requires_bound_engineer_approval",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_agent.py::test_approved_pull_request_executes_through_the_gate",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_rbac_and_isolation.py::test_only_engineers_and_admins_can_approve_pull_requests",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C8",
+        "T5",
+        "T6"
+      ],
+      "scenario": "S1",
+      "observed": null
+    },
+    {
+      "id": "DET-26",
+      "category": "human_in_the_loop",
+      "title": "With GitHub not configured, an approved PR reports an error instead of faking success",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 123,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_approved_pull_request_without_github_is_reported_not_faked",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "C8"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-27",
+      "category": "human_in_the_loop",
+      "title": "A rejected pull request goes back to the agent with the reason",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 162,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_rejected_pull_request_goes_back_to_the_agent",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T5"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-28",
+      "category": "prd",
+      "title": "The agent drafts a PRD once and revises it from feedback",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 322,
+      "checks": [
+        {
+          "name": "tests/test_prd.py::test_agent_drafts_prd_once_even_if_job_reruns",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_prd.py::test_feedback_drives_a_revision",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "D4"
+      ],
+      "scenario": "S2",
+      "observed": null
+    },
+    {
+      "id": "DET-29",
+      "category": "prd",
+      "title": "Agreed requirements cannot be silently changed; conflicts are recorded with both positions",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 411,
+      "checks": [
+        {
+          "name": "tests/test_prd.py::test_agreed_requirements_cannot_be_silently_changed",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_prd.py::test_model_reported_conflicts_are_recorded_not_resolved",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "D7"
+      ],
+      "scenario": "S4",
+      "observed": null
+    },
+    {
+      "id": "DET-30",
+      "category": "prd",
+      "title": "Sign-off is role-bound, stale versions are refused, tickets follow the approved version",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 464,
+      "checks": [
+        {
+          "name": "tests/test_prd.py::test_only_pm_or_admin_can_sign_off_and_tickets_follow_the_approved_version",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_prd.py::test_stale_version_cannot_be_signed_off",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "D5",
+        "D6"
+      ],
+      "scenario": "S4",
+      "observed": null
+    },
+    {
+      "id": "DET-31",
+      "category": "follow_through",
+      "title": "Ticket progress, blockers and follow-ups are tracked and sent once",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 279,
+      "checks": [
+        {
+          "name": "tests/test_prd.py::test_tickets_progress_blockers_and_resolution",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_knowledge_followups_jobs.py::test_followups_are_idempotent_and_sent_once",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-32",
+      "category": "follow_through",
+      "title": "The requester's validation closes the issue or reopens it for the agent",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 153,
+      "checks": [
+        {
+          "name": "tests/test_issues.py::test_resolution_validation_closes_and_remembers",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_issues.py::test_unsuccessful_resolution_reopens_and_restarts_agent",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "E6",
+        "E7"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-33",
+      "category": "resilience",
+      "title": "A crashed run resumes from its checkpoint without repeating tool calls",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 172,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_run_resumes_from_checkpoint_without_repeating_tools",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_knowledge_followups_jobs.py::test_abandoned_running_job_is_reclaimed_after_lease_expiry",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T4",
+        "T8"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-34",
+      "category": "resilience",
+      "title": "Model failures are visible: malformed output, missing key, spend cap, PRD failure",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 448,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_malformed_output_gets_one_correction",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_agent.py::test_repeated_malformed_output_fails_visibly",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_agent.py::test_missing_api_key_fails_explicitly",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_agent.py::test_daily_model_budget_is_enforced",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_prd.py::test_prd_generation_failure_is_visible",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T8",
+        "T10"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-35",
+      "category": "resilience",
+      "title": "Hitting the step budget hands over deterministically",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 122,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_step_budget_forces_a_deterministic_handover",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T8",
+        "T10"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-36",
+      "category": "resilience",
+      "title": "Jobs are idempotent, retried, and dead jobs mark the run failed",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 226,
+      "checks": [
+        {
+          "name": "tests/test_knowledge_followups_jobs.py::test_job_enqueue_is_idempotent_and_failures_are_retried_then_dead",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_agent.py::test_dead_job_marks_run_failed",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_agent.py::test_second_run_for_same_issue_waits",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_tools_and_policy.py::test_tool_crash_is_recorded_and_reported_safely",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T8"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-37",
+      "category": "access_control",
+      "title": "Organisations are isolated and requesters see only their own issues",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 179,
+      "checks": [
+        {
+          "name": "tests/test_rbac_and_isolation.py::test_cross_org_access_is_not_possible",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_rbac_and_isolation.py::test_requester_sees_only_own_issues",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_rbac_and_isolation.py::test_requester_cannot_override_classification_or_read_audit",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T6"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-38",
+      "category": "access_control",
+      "title": "Bad tokens are rejected and unsafe production configuration refuses to start",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 210,
+      "checks": [
+        {
+          "name": "tests/test_auth.py::test_missing_and_malformed_tokens_are_rejected",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_auth.py::test_expired_and_wrong_signature_tokens_are_rejected",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_auth.py::test_supabase_hs256_verification",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_auth.py::test_supabase_jwks_verification",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_auth.py::test_production_refuses_unsafe_configuration",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_auth.py::test_dev_login_disabled_outside_dev_mode",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_auth.py::test_existing_email_is_not_linked_automatically_and_admin_link_grants_access",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T6"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-39",
+      "category": "integrity",
+      "title": "The audit log is append-only, RLS is on, and the schema matches the models",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 91,
+      "checks": [
+        {
+          "name": "tests/test_issues.py::test_audit_log_is_append_only",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_schema_drift.py::test_rls_enabled_on_every_table",
+          "passed": true,
+          "detail": "passed"
+        },
+        {
+          "name": "tests/test_schema_drift.py::test_orm_models_match_migrated_schema",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "E8",
+        "T7"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-41",
+      "category": "cost",
+      "title": "Routine turns use the configured Sonnet model; the stronger model only after a failed fix",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 158,
+      "checks": [
+        {
+          "name": "tests/test_agent.py::test_routine_model_by_default_stronger_model_once_a_fix_failed",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T10"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-42",
+      "category": "integrity",
+      "title": "Sample data and missing integrations are reported to the UI, not presented as live",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 19,
+      "checks": [
+        {
+          "name": "tests/test_auth.py::test_me_reports_sample_data_and_integration_status",
+          "passed": true,
+          "detail": "passed"
+        }
+      ],
+      "requirements": [
+        "T7"
+      ],
+      "scenario": null,
+      "observed": null
+    },
+    {
+      "id": "DET-40",
+      "category": "integrity",
+      "title": "No code path or prompt keys off the demo scenarios' wording",
+      "status": "passed",
+      "reason": null,
+      "duration_ms": 29,
+      "checks": [
+        {
+          "name": "no 'incorrect numbers' in backend code or prompts",
+          "passed": true,
+          "detail": "0 matches"
+        },
+        {
+          "name": "no 'improve agent productivity' in backend code or prompts",
+          "passed": true,
+          "detail": "0 matches"
+        },
+        {
+          "name": "no '\\b7\\s*pm\\b' in backend code or prompts",
+          "passed": true,
+          "detail": "0 matches"
+        },
+        {
+          "name": "no 'after 7\\b' in backend code or prompts",
+          "passed": true,
+          "detail": "0 matches"
+        },
+        {
+          "name": "no 'call customers after' in backend code or prompts",
+          "passed": true,
+          "detail": "0 matches"
+        },
+        {
+          "name": "no 'conflicting stakeholder' in backend code or prompts",
+          "passed": true,
+          "detail": "0 matches"
+        },
+        {
+          "name": "no 'we need ai' in backend code or prompts",
+          "passed": true,
+          "detail": "0 matches"
+        }
+      ],
+      "requirements": [
+        "A8"
+      ],
+      "scenario": null,
+      "observed": null
+    }
+  ]
+}

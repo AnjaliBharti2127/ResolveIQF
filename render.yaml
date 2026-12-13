@@ -1,0 +1,38 @@
+# Render blueprint: API (with in-process worker) + sandbox runner. Database and auth are Supabase.
+# Secrets are marked sync: false and must be entered in the Render dashboard; none are committed.
+services:
+  - type: web
+    name: resolveiq-api
+    runtime: docker
+    dockerfilePath: deploy/api.Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - { key: ENVIRONMENT, value: production }
+      - { key: AUTH_MODE, value: supabase }
+      - { key: SANDBOX_MODE, value: remote }
+      - { key: WORKER_ENABLED, value: "true" }
+      - { key: AI_PROVIDER, value: groq }
+      - { key: GROQ_MODEL, value: openai/gpt-oss-120b }
+      - { key: ORG_DAILY_LLM_BUDGET_USD, value: "5" }
+      - { key: RATE_LIMIT_PER_MINUTE, value: "30" }
+      - { key: DATABASE_URL, sync: false }          # Supabase session pooler URL, postgresql+psycopg://...
+      - { key: SUPABASE_URL, sync: false }
+      - { key: CORS_ORIGINS, sync: false }          # e.g. ["https://resolveiq.vercel.app"]
+      - { key: GROQ_API_KEY, sync: false }          # to use Gemini or Claude instead, set AI_PROVIDER and add GEMINI_API_KEY or ANTHROPIC_API_KEY
+      - { key: SANDBOX_RUNNER_URL, sync: false }    # https://resolveiq-runner.onrender.com
+      - { key: SANDBOX_RUNNER_TOKEN, sync: false }  # same value as the runner's RUNNER_TOKEN
+      - { key: CRON_SECRET, sync: false }
+      - { key: RESOLVEIQ_GITHUB_TOKEN, sync: false } # optional; PRs stay disabled until github_enabled is on
+      - { key: GITHUB_REPO, sync: false }
+  - type: web
+    name: resolveiq-runner
+    runtime: docker
+    dockerfilePath: deploy/runner.Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - { key: RUNNER_TOKEN, sync: false }
+      # Render is not expected to allow unprivileged network namespaces. Without this flag the runner refuses
+      # to execute patches; with it, patched code has outbound network (see docs/KNOWN_LIMITATIONS.md #6).
+      - { key: SANDBOX_ALLOW_NO_NETNS, value: "false" }

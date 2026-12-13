@@ -1,0 +1,9 @@
+.git
+.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+frontend/node_modules
+frontend/dist
+evals/results/*.tmp.json
+sandbox/collectionops/data/*.db

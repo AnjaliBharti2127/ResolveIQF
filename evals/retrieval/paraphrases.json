@@ -1,0 +1,319 @@
+{
+  "_about": "Two paraphrase sets against the seeded knowledge base. 'tuning' was written first and was looked at while choosing the concept vocabulary (D29), so its gain is optimistic. 'heldout' was written afterwards and run once, with no tuning after. Same author throughout; treat both as indicative. heldout_v2 and negatives_v2 were written on 2026-12-13 before the learned-embedding layer existed and were not used to tune it; tuning uses 'tuning' and 'heldout' (v1).",
+  "tuning": [
+    {
+      "q": "the money figure on the main screen is bigger than what finance booked",
+      "expected": [
+        "br-coll-002.md",
+        "dashboard-overview.md"
+      ]
+    },
+    {
+      "q": "customers aren't getting texts on their phones anymore",
+      "expected": [
+        "runbook-whatsapp.md",
+        "messaging-and-dialer.md"
+      ]
+    },
+    {
+      "q": "can we ring debtors late in the evening",
+      "expected": [
+        "br-call-001-v2.md"
+      ]
+    },
+    {
+      "q": "how do we measure how good each collector is",
+      "expected": [
+        "agent-productivity.md"
+      ]
+    },
+    {
+      "q": "download all payments into excel",
+      "expected": [
+        "prd-transaction-export.md"
+      ]
+    },
+    {
+      "q": "the dialler takes ages to get through",
+      "expected": [
+        "messaging-and-dialer.md"
+      ]
+    },
+    {
+      "q": "this morning the figures looked like the previous day's",
+      "expected": [
+        "history-dashboard-stale.md"
+      ]
+    },
+    {
+      "q": "refunded or bounced payments being added to the sum",
+      "expected": [
+        "br-coll-002.md"
+      ]
+    },
+    {
+      "q": "which hours does compliance permit outreach",
+      "expected": [
+        "br-call-001-v2.md"
+      ]
+    },
+    {
+      "q": "team lead wants a per-person success ratio",
+      "expected": [
+        "agent-productivity.md"
+      ]
+    },
+    {
+      "q": "provider refusing our reminder template",
+      "expected": [
+        "runbook-whatsapp.md"
+      ]
+    },
+    {
+      "q": "get transactions out as a spreadsheet file",
+      "expected": [
+        "prd-transaction-export.md"
+      ]
+    },
+    {
+      "q": "reps can't phone people after dinner time",
+      "expected": [
+        "br-call-001-v2.md"
+      ]
+    },
+    {
+      "q": "home page totals disagree with the per-agent breakdown",
+      "expected": [
+        "dashboard-overview.md",
+        "br-coll-002.md"
+      ]
+    }
+  ],
+  "heldout": [
+    {
+      "q": "our collected total looks inflated compared with the bank statement",
+      "expected": [
+        "br-coll-002.md",
+        "dashboard-overview.md"
+      ]
+    },
+    {
+      "q": "debtors say the payment nudge on whatsapp never arrived",
+      "expected": [
+        "runbook-whatsapp.md",
+        "messaging-and-dialer.md"
+      ]
+    },
+    {
+      "q": "is it legal to contact borrowers at 8 at night",
+      "expected": [
+        "br-call-001-v2.md"
+      ]
+    },
+    {
+      "q": "what reports exist about collector performance today",
+      "expected": [
+        "agent-productivity.md"
+      ]
+    },
+    {
+      "q": "finance wants a csv of every payment for audit",
+      "expected": [
+        "prd-transaction-export.md"
+      ]
+    },
+    {
+      "q": "calls hang for several seconds before connecting",
+      "expected": [
+        "messaging-and-dialer.md"
+      ]
+    },
+    {
+      "q": "numbers on the dashboard did not refresh overnight",
+      "expected": [
+        "history-dashboard-stale.md"
+      ]
+    },
+    {
+      "q": "how is total collected defined",
+      "expected": [
+        "br-coll-002.md"
+      ]
+    },
+    {
+      "q": "agent contact percentage shows zero for everyone",
+      "expected": [
+        "agent-productivity.md"
+      ]
+    },
+    {
+      "q": "sms delivery failing for all customers since this week",
+      "expected": [
+        "runbook-whatsapp.md",
+        "messaging-and-dialer.md"
+      ]
+    }
+  ],
+  "heldout_v2": [
+    {
+      "q": "which numbers can a supervisor already see per collector each day",
+      "expected": [
+        "agent-productivity.md"
+      ]
+    },
+    {
+      "q": "is there any coaching or target feature for callers today",
+      "expected": [
+        "agent-productivity.md"
+      ]
+    },
+    {
+      "q": "how is the connect ratio for each telecaller worked out",
+      "expected": [
+        "agent-productivity.md"
+      ]
+    },
+    {
+      "q": "until what hour are we permitted to ring borrowers",
+      "expected": [
+        "br-call-001-v2.md"
+      ]
+    },
+    {
+      "q": "why can't my team phone people on sunday",
+      "expected": [
+        "br-call-001-v2.md"
+      ]
+    },
+    {
+      "q": "dialler stops letting us call in the evening, is that on purpose",
+      "expected": [
+        "br-call-001-v2.md",
+        "messaging-and-dialer.md"
+      ]
+    },
+    {
+      "q": "should chargebacks be counted in the amount we recovered",
+      "expected": [
+        "br-coll-002.md",
+        "dashboard-overview.md"
+      ]
+    },
+    {
+      "q": "what timezone decides which day a receipt belongs to",
+      "expected": [
+        "br-coll-002.md"
+      ]
+    },
+    {
+      "q": "definition of the transaction count figure",
+      "expected": [
+        "br-coll-002.md",
+        "dashboard-overview.md"
+      ]
+    },
+    {
+      "q": "who uses the daily recovery screen and what does it display",
+      "expected": [
+        "dashboard-overview.md"
+      ]
+    },
+    {
+      "q": "which endpoint feeds the per-collector breakdown on the summary page",
+      "expected": [
+        "dashboard-overview.md"
+      ]
+    },
+    {
+      "q": "finance reconciles their books against the headline amount on that screen",
+      "expected": [
+        "dashboard-overview.md",
+        "br-coll-002.md"
+      ]
+    },
+    {
+      "q": "early morning the summary page was still showing the previous day",
+      "expected": [
+        "history-dashboard-stale.md"
+      ]
+    },
+    {
+      "q": "has the utc date bug on the totals screen happened before",
+      "expected": [
+        "history-dashboard-stale.md"
+      ]
+    },
+    {
+      "q": "figures look a day behind right after midnight india time",
+      "expected": [
+        "history-dashboard-stale.md"
+      ]
+    },
+    {
+      "q": "text reminders get dropped with quota exceeded",
+      "expected": [
+        "messaging-and-dialer.md",
+        "runbook-whatsapp.md"
+      ]
+    },
+    {
+      "q": "are failed whatsapp sends usually a code problem or a setup problem",
+      "expected": [
+        "messaging-and-dialer.md",
+        "runbook-whatsapp.md"
+      ]
+    },
+    {
+      "q": "how does the phone dialling system decide whether a call goes through",
+      "expected": [
+        "messaging-and-dialer.md",
+        "br-call-001-v2.md"
+      ]
+    },
+    {
+      "q": "can analysts download payments into excel already",
+      "expected": [
+        "prd-transaction-export.md"
+      ]
+    },
+    {
+      "q": "what was agreed for the csv download and what was left out",
+      "expected": [
+        "prd-transaction-export.md"
+      ]
+    },
+    {
+      "q": "maximum date range for pulling a transactions file",
+      "expected": [
+        "prd-transaction-export.md"
+      ]
+    },
+    {
+      "q": "steps to follow when borrowers say they got no whatsapp message",
+      "expected": [
+        "runbook-whatsapp.md"
+      ]
+    },
+    {
+      "q": "customer unsubscribed from messages, may we still send them",
+      "expected": [
+        "runbook-whatsapp.md"
+      ]
+    },
+    {
+      "q": "template got rejected by the provider, what do I check first",
+      "expected": [
+        "runbook-whatsapp.md",
+        "messaging-and-dialer.md"
+      ]
+    }
+  ],
+  "negatives_v2": [
+    "office wifi keeps disconnecting in the afternoon",
+    "please reset my laptop password",
+    "can we order new chairs for the meeting room",
+    "the cafeteria menu has not changed in weeks",
+    "update the holiday calendar for next year",
+    "printer on the second floor is out of toner"
+  ]
+}
