@@ -1,0 +1,6 @@
+# The sandbox runner service and the CollectionOps app it tests. Holds no ResolveIQ secrets.
+fastapi==0.168.0
+uvicorn==0.56.0
+httpx==0.29.0
+pytest==9.2.0
+tzdata
